@@ -37,6 +37,7 @@ nav.mn a:hover{background:var(--line2)}
 .btn.wa{background:var(--wa);color:#fff}
 .btn.sm{height:40px;padding:0 14px;font-size:14px}
 @media(max-width:860px){nav.mn{display:none}.hin .btn{margin-left:auto}}
+@media(max-width:380px){.hin .btn.sm{display:none}.burger{margin-left:auto}}
 @media(max-width:520px){.hin{height:58px;gap:10px}.logo small{display:none}.logo b{font-size:13px;max-width:150px}.logo .lg{width:36px;height:36px}.hin .btn{height:38px;padding:0 12px;font-size:13px}}
 .tag{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
 
@@ -109,9 +110,10 @@ section{padding:56px 0}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
 @media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
-.stp{padding:20px 20px 20px 0;border-right:1px solid var(--line)}
+.stp{padding:20px;border-right:1px solid var(--line)}
+.stp:first-child{padding-left:0}
 .stp:last-child{border-right:0}
-@media(max-width:860px){.stp{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:860px){.stp{border-right:0;border-bottom:1px solid var(--line);padding:18px 0}}
 .stp .n{font:600 13px var(--mono);color:var(--red)}
 .stp h3{margin:8px 0 6px;font-size:18px;letter-spacing:-.015em}
 .stp p{margin:0;color:var(--ink2);font-size:14.5px}
@@ -143,7 +145,7 @@ section{padding:56px 0}
 .trk-f>label{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .trk-in{display:flex;gap:8px;max-width:520px;min-width:0}
 .trk-f>*{min-width:0}
-@media(max-width:480px){.trk-in{flex-direction:column}.trk-in input{flex:none}.trk-in .btn{width:100%}}
+
 .trk-in input{flex:1;min-width:0;height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;font:600 16px var(--mono);letter-spacing:.04em;text-transform:uppercase;background:#fff}
 .trk-in input:focus{outline:none;border-color:var(--ink)}
 .kd{font:600 12.5px var(--mono);color:var(--red);text-decoration:underline;text-underline-offset:3px;margin-right:6px}
@@ -190,6 +192,46 @@ section{padding:56px 0}
 .lb .in{width:min(760px,100%);background:var(--bp);border-radius:14px;padding:18px;color:#dce5f5}
 .lb .in svg{width:100%;height:auto;display:block}
 .lb .cap{display:flex;justify-content:space-between;gap:12px;font:500 12.5px var(--mono);margin-top:10px}
+
+
+.burger{display:none;width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);place-items:center;flex:none}
+.mnav{display:none}
+@media(max-width:860px){
+ .burger{display:grid}
+ .mnav.on{display:grid;border-top:1px solid var(--line);padding:6px 16px 12px;background:var(--paper)}
+ .mnav a{text-decoration:none;font-weight:600;font-size:16px;padding:13px 4px;border-bottom:1px solid var(--line2)}
+ .mnav a:last-child{border-bottom:0}
+}
+html{scroll-padding-top:76px}
+/* ===== mobile ===== */
+.ds{display:none}
+@media(max-width:600px){
+ .dl{display:none}.ds{display:inline}
+ .hero h1{font-size:36px}
+ .hero p{font-size:16px}
+ .cta{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cta .btn{padding:0 10px;font-size:14px}
+ .facts{gap:0;display:grid;grid-template-columns:repeat(3,1fr)}
+ .facts b{font-size:17px}.facts div{font-size:12px}
+ .bpcard{padding:16px;border-radius:14px}
+ .bpft{grid-template-columns:1fr 1fr;gap:4px 10px}.bpft div:last-child{grid-column:1/-1}
+ section{padding:40px 0}
+ .sh{margin-bottom:18px}.sh p{font-size:14.5px}
+ .types{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 8px;scrollbar-width:none}
+ .types::-webkit-scrollbar{display:none}
+ .ty{flex:0 0 82%;scroll-snap-align:start;padding:18px}
+ .cv{padding:14px}.cc{padding:18px}
+ .vlbl{font-size:10.5px}
+ .legend{font-size:11px;gap:4px 10px}
+ .seg button{font-size:13px;padding:9px 4px}
+ .eq{grid-template-columns:1fr 1fr}.eq label{font-size:12.5px;padding:9px 8px;gap:7px}
+ .trk-f{padding:18px}.trk-r{padding:18px}.trk-l{padding:18px}
+ .trk-in{flex-direction:column}.trk-in input{flex:none!important;height:48px!important}.trk-in .btn{width:100%}
+ .oc b{font-size:19px}
+ .panel{padding:20px}.quote{padding:22px}.quote h3{font-size:22px}
+ .hin .btn{height:38px}
+}
+.swipe{display:none;font:500 12px var(--mono);color:var(--mute);margin-top:10px}
+@media(max-width:600px){.swipe{display:block}}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color:var(--mute)}
 .fin{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer b{color:var(--ink)}
@@ -207,13 +249,16 @@ footer b{color:var(--ink)}
 </style>
 </head>
 <body>
-<div class="demo"><b>Contoh desain website</b> · Dibuat sebagai penawaran, bukan website resmi CV Indojaya Mandiri Kurnia. Gambar adalah ilustrasi.</div>
+<div class="demo"><b>Contoh desain website</b><span class="dl"> · Dibuat sebagai penawaran, bukan website resmi CV Indojaya Mandiri Kurnia. Gambar adalah ilustrasi.</span><span class="ds"> · bukan website resmi, gambar ilustrasi</span></div>
 
 <header><div class="wrap hin">
  <a class="logo" href="#top"><svg class="lg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><clipPath id="up"><path d="M0 0H200V34L0 150Z"/></clipPath><clipPath id="dn"><path d="M0 150L200 34V200H0Z"/></clipPath><mask id="hole"><rect width="200" height="200" fill="#fff"/><circle cx="100" cy="100" r="66" fill="#000"/></mask></defs><g mask="url(#hole)"><path d="M75.6 24.9 L89.1 21.8 L91.2 6.4 L108.8 6.4 L110.9 21.8 L124.4 24.9 L137.2 30.3 L147.8 19.1 L162.2 29.5 L154.8 43.1 L163.9 53.6 L171.1 65.5 L186.3 62.7 L191.7 79.5 L177.8 86.2 L179.0 100.0 L177.8 113.8 L191.7 120.5 L186.3 137.3 L171.1 134.5 L163.9 146.4 L154.8 156.9 L162.2 170.5 L147.8 180.9 L137.2 169.7 L124.4 175.1 L110.9 178.2 L108.8 193.6 L91.2 193.6 L89.1 178.2 L75.6 175.1 L62.8 169.7 L52.2 180.9 L37.8 170.5 L45.2 156.9 L36.1 146.4 L28.9 134.5 L13.7 137.3 L8.3 120.5 L22.2 113.8 L21.0 100.0 L22.2 86.2 L8.3 79.5 L13.7 62.7 L28.9 65.5 L36.1 53.6 L45.2 43.1 L37.8 29.5 L52.2 19.1 L62.8 30.3 Z" fill="#e3342f" clip-path="url(#up)"/><path d="M75.6 24.9 L89.1 21.8 L91.2 6.4 L108.8 6.4 L110.9 21.8 L124.4 24.9 L137.2 30.3 L147.8 19.1 L162.2 29.5 L154.8 43.1 L163.9 53.6 L171.1 65.5 L186.3 62.7 L191.7 79.5 L177.8 86.2 L179.0 100.0 L177.8 113.8 L191.7 120.5 L186.3 137.3 L171.1 134.5 L163.9 146.4 L154.8 156.9 L162.2 170.5 L147.8 180.9 L137.2 169.7 L124.4 175.1 L110.9 178.2 L108.8 193.6 L91.2 193.6 L89.1 178.2 L75.6 175.1 L62.8 169.7 L52.2 180.9 L37.8 170.5 L45.2 156.9 L36.1 146.4 L28.9 134.5 L13.7 137.3 L8.3 120.5 L22.2 113.8 L21.0 100.0 L22.2 86.2 L8.3 79.5 L13.7 62.7 L28.9 65.5 L36.1 53.6 L45.2 43.1 L37.8 29.5 L52.2 19.1 L62.8 30.3 Z" fill="#2e3192" clip-path="url(#dn)"/></g><path fill="#e3342f" fill-rule="evenodd" d="M100 40a60 60 0 1 0 0.01 0Z M106 48a51 52 0 1 1 -0.01 0Z"/><text x="104" y="129" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="82" fill="#e3342f" textLength="90" lengthAdjust="spacingAndGlyphs">IMK</text></svg><span><b>CV Indojaya Mandiri Kurnia</b><small>Karoseri ambulans · Bekasi</small></span></a>
  <nav class="mn"><a href="#jenis">Jenis ambulans</a><a href="#rancang">Rancang unit</a><a href="#proses">Proses</a><a href="#progres">Cek progres</a><a href="#bengkel">Bengkel</a></nav>
  <a class="btn r sm" href="#penawaran">Minta penawaran</a>
-</div></header>
+ <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+<nav class="mnav" id="mnav" aria-label="Menu"><a href="#jenis">Jenis ambulans</a><a href="#rancang">Rancang unit</a><a href="#proses">Proses</a><a href="#progres">Cek progres</a><a href="#bengkel">Bengkel</a></nav>
+</header>
 
 <main id="top">
 <div class="wrap">
@@ -239,7 +284,7 @@ footer b{color:var(--ink)}
 
 <section id="jenis"><div class="wrap">
  <div class="sh"><div><div class="tag">01 — Jenis ambulans</div><h2>Pilih jenis unit sesuai fungsinya.</h2></div><p>Setiap jenis punya tata letak kabin dan peralatan yang berbeda. Semuanya bisa disesuaikan dengan anggaran dan mobil dasar yang dipilih.</p></div>
- <div class="types" id="types"></div>
+ <div class="types" id="types"></div><div class="swipe">Geser untuk melihat jenis lain →</div>
 </div></section>
 
 <section id="rancang" style="padding-top:20px"><div class="wrap">
@@ -265,9 +310,9 @@ footer b{color:var(--ink)}
  <div class="sh"><div><div class="tag">03 — Proses</div><h2>Dari konsultasi sampai serah terima.</h2></div><p>Contoh alur kerja. Tahapan dan durasi disesuaikan dengan kebijakan bengkel.</p></div>
  <div class="steps">
   <div class="stp"><div class="n">01</div><h3>Konsultasi</h3><p>Bahas fungsi ambulans, mobil dasar, peralatan, dan anggaran lembaga.</p></div>
-  <div class="stp" style="padding-left:20px"><div class="n">02</div><h3>Penawaran</h3><p>Rincian pekerjaan dan harga dikirim tertulis, siap diajukan ke pengurus atau bagian pengadaan.</p></div>
-  <div class="stp" style="padding-left:20px"><div class="n">03</div><h3>Pengerjaan</h3><p>Karoseri kabin, kelistrikan, dan pemasangan peralatan. Progresnya bisa dipantau pemesan secara online.</p><a href="#progres" style="display:inline-block;margin-top:8px;font-weight:600;font-size:14px;color:var(--red)">Cek progres unit →</a></div>
-  <div class="stp" style="padding-left:20px"><div class="n">04</div><h3>Uji & serah terima</h3><p>Pengecekan fungsi seluruh peralatan, lalu unit diserahkan kepada lembaga.</p></div>
+  <div class="stp"><div class="n">02</div><h3>Penawaran</h3><p>Rincian pekerjaan dan harga dikirim tertulis, siap diajukan ke pengurus atau bagian pengadaan.</p></div>
+  <div class="stp"><div class="n">03</div><h3>Pengerjaan</h3><p>Karoseri kabin, kelistrikan, dan pemasangan peralatan. Progresnya bisa dipantau pemesan secara online.</p><a href="#progres" style="display:inline-block;margin-top:8px;font-weight:600;font-size:14px;color:var(--red)">Cek progres unit →</a></div>
+  <div class="stp"><div class="n">04</div><h3>Uji & serah terima</h3><p>Pengecekan fungsi seluruh peralatan, lalu unit diserahkan kepada lembaga.</p></div>
  </div>
 </div></section>
 
@@ -367,7 +412,7 @@ let cfg={type:'gawat',base:'granmax',eq:new Set(TYPES.gawat.eq)};
 /* ---------- Gambar tampak atas ---------- */
 function topView(){
  const b=BASES[cfg.base],L=b.len,W=440*L,x0=24,x1=x0+W,cab=x1-110*L,S=cfg.eq,has=k=>S.has(k);
- const lab=(x,y,t,c)=>`<text x="${x}" y="${y}" fill="${c||BL}" font-family="IBM Plex Mono,monospace" font-size="11">${t}</text>`;
+ const lab=(x,y,t,c)=>`<text x="${x}" y="${y}" fill="${c||BL}" font-family="IBM Plex Mono,monospace" font-size="12.5" font-weight="500">${t}</text>`;
  let s=`<svg viewBox="0 0 ${x1+60} 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tata letak kabin">`;
  s+=`<rect x="${x0}" y="24" width="${W+30}" height="180" rx="26" fill="none" stroke="${WH}" stroke-width="2"/>`;
  s+=`<path d="M${cab} 30 V198" stroke="${WH}" stroke-width="2" stroke-dasharray="6 4"/>`+lab(cab+10,44,'kabin','#b9c8e4')+lab(cab+10,58,'pengemudi','#b9c8e4');
@@ -379,7 +424,7 @@ function topView(){
  if(has('kursi')){[0,1].forEach(i=>{s+=`<rect x="${x0+30+i*58}" y="150" width="48" height="40" rx="6" fill="${COL.kursi}" fill-opacity=".25" stroke="${COL.kursi}" stroke-width="2"/>`});s+=lab(x0+30,144,'KURSI PENDAMPING',COL.kursi)}
  const rx=cab-24;
  if(has('oksigen')){[0,1].forEach(i=>{s+=`<circle cx="${rx-i*30}" cy="58" r="12" fill="${COL.oksigen}" fill-opacity=".3" stroke="${COL.oksigen}" stroke-width="2"/>`});s+=lab(rx-62,90,'O₂',COL.oksigen)}
- if(has('lemari')){s+=`<rect x="${x0+150}" y="156" width="${Math.max(80,inner*.32)}" height="34" rx="4" fill="${COL.lemari}" fill-opacity=".2" stroke="${COL.lemari}" stroke-width="2"/>`+lab(x0+158,177,'LEMARI MEDIS',COL.lemari)}
+ if(has('lemari')){s+=`<rect x="${x0+150}" y="156" width="${Math.max(104,inner*.36)}" height="34" rx="4" fill="${COL.lemari}" fill-opacity=".2" stroke="${COL.lemari}" stroke-width="2"/>`+lab(x0+158,177,'LEMARI MEDIS',COL.lemari)}
  if(has('wastafel')){s+=`<rect x="${rx-30}" y="150" width="40" height="40" rx="6" fill="${COL.wastafel}" fill-opacity=".2" stroke="${COL.wastafel}" stroke-width="2"/><circle cx="${rx-10}" cy="170" r="9" fill="none" stroke="${COL.wastafel}" stroke-width="1.5"/>`}
  if(has('ac')){s+=`<rect x="${cab-82}" y="102" width="62" height="34" rx="4" fill="none" stroke="${COL.ac}" stroke-width="1.6" stroke-dasharray="5 4"/>`+lab(cab-76,123,'AC atap',COL.ac)}
  if(has('lampu')){for(let i=0;i<4;i++){const x=x0+40+i*(inner-40)/4;s+=`<circle cx="${x}" cy="32" r="3" fill="${COL.lampu}"/><circle cx="${x}" cy="196" r="3" fill="${COL.lampu}"/>`}}
@@ -417,6 +462,8 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{const k=e.target.dataset.eq;if(!k)return;e.target.checked?cfg.eq.add(k):cfg.eq.delete(k);render()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('layer').innerHTML=''});
 render();
+
+{const b=$('burger'),m=$('mnav');b.addEventListener('click',()=>{const on=m.classList.toggle('on');b.setAttribute('aria-expanded',on)});m.addEventListener('click',e=>{if(e.target.tagName==='A'){m.classList.remove('on');b.setAttribute('aria-expanded',false)}})}
 
 /* ---------- Cek progres (data contoh) ---------- */
 const STAGES=[
